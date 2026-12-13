@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import datetime
 import email.utils
+import os
 import pathlib
 import sys
 import xml.etree.ElementTree as ET
@@ -34,6 +35,12 @@ ET.SubElement(item, sparkle('version')).text = build
 ET.SubElement(item, sparkle('shortVersionString')).text = version
 ET.SubElement(item, sparkle('minimumSystemVersion')).text = '13.5'
 ET.SubElement(item, 'enclosure', {'url': url, sparkle('edSignature'): signature, 'length': length, 'type': 'application/octet-stream'})
+# Release notes, if RELEASE_NOTES_FILE names a non-empty file, show in Sparkle's
+# update window. They're Markdown, which reads fine as plain text.
+notes_file = os.environ.get('RELEASE_NOTES_FILE')
+if notes_file and os.path.getsize(notes_file) > 0:
+    notes = ET.SubElement(item, 'description', {sparkle('format'): 'plain-text'})
+    notes.text = pathlib.Path(notes_file).read_text().strip()
 items = list(channel)
 position = next((index for index, child in enumerate(items) if child.tag == 'item'), len(items))
 channel.insert(position, item)

@@ -76,6 +76,8 @@ jobs:
           DMG: ${{ steps.version.outputs.dmg }}
         run: |
           ./scripts/verify-dmg.sh "$DMG" "$VERSION" "$GITHUB_RUN_NUMBER"
+          git for-each-ref --format='%(contents)' "refs/tags/$GITHUB_REF_NAME" > dist/release-notes.md
+          export RELEASE_NOTES_FILE=dist/release-notes.md
           # Start from the current feed, not a possibly older tagged copy.
           git show origin/main:appcast.xml > appcast.xml
           ./update-appcast.sh "$VERSION" "$GITHUB_RUN_NUMBER" "$DMG" \
