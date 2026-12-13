@@ -92,6 +92,16 @@ This builds both architectures, embeds the runtime and Sparkle, verifies signatu
 
 Run the unit-test suite with `./scripts/test.sh`.
 
+## Releasing
+
+Run this on `main` with everything committed and pushed:
+
+```bash
+scripts/release.sh patch        # or minor, major, or a version such as 1.2.0
+```
+
+It drafts release notes from the commits since the last release and opens them in your editor, runs the tests, then sets `VERSION`, commits, tags and pushes both. The release workflow builds and publishes the DMG, then the appcast Sparkle reads, then the Homebrew cask, and the script waits for it and checks all three. `--dry-run` shows the notes without changing anything, and `--notes FILE` takes the notes from a file.
+
 ## License
 
 [MIT](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for bundled software.
